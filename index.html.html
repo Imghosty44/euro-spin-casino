@@ -1,0 +1,1929 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Euro Spin - Premium Online Casino</title>
+    <meta name="description" content="Experience premium casino games with the best odds online">
+    <style>
+        :root {
+            --primary: #00ff00;
+            --secondary: #1a1a1a;
+            --accent: #ffcc00;
+            --dark: #0d0d0d;
+            --light: #f5f5f5;
+            --danger: #ff3333;
+            --success: #00cc66;
+            --card-red: #d32f2f;
+            --card-black: #212121;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--dark);
+            color: var(--light);
+            overflow-x: hidden;
+        }
+        
+        /* Header Styles */
+        header {
+            background-color: var(--secondary);
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid var(--primary);
+            position: relative;
+            z-index: 100;
+        }
+        
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: var(--primary);
+        }
+        
+        .logo span {
+            color: var(--accent);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin: 0 15px;
+        }
+        
+        nav ul li a {
+            color: var(--light);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        nav ul li a:hover {
+            color: var(--primary);
+        }
+        
+        .user-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .balance {
+            background-color: var(--dark);
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            border: 1px solid var(--primary);
+        }
+        
+        .btn {
+            padding: 8px 20px;
+            border-radius: 5px;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary);
+            color: var(--dark);
+        }
+        
+        .btn-primary:hover {
+            background-color: #00cc00;
+        }
+        
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--light);
+            border: 1px solid var(--light);
+        }
+        
+        .btn-secondary:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+        
+        .btn-small {
+            padding: 5px 10px;
+            font-size: 12px;
+        }
+        
+        /* Admin Panel Styles */
+        .admin-panel {
+            position: fixed;
+            left: -350px;
+            top: 0;
+            width: 350px;
+            height: 100vh;
+            background-color: var(--secondary);
+            z-index: 1000;
+            transition: left 0.3s ease;
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.5);
+            overflow-y: auto;
+            display: none;
+        }
+        
+        .admin-panel.open {
+            left: 0;
+        }
+        
+        .admin-toggle {
+            position: fixed;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: var(--primary);
+            color: var(--dark);
+            padding: 10px 5px;
+            border-radius: 0 5px 5px 0;
+            cursor: pointer;
+            z-index: 999;
+            font-weight: bold;
+        }
+        
+        .admin-header {
+            padding: 20px;
+            background-color: var(--dark);
+            border-bottom: 2px solid var(--primary);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .admin-content {
+            padding: 20px;
+        }
+        
+        .admin-section {
+            margin-bottom: 25px;
+        }
+        
+        .admin-section h3 {
+            margin-bottom: 15px;
+            color: var(--primary);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 5px;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-size: 14px;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 8px 10px;
+            border-radius: 5px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background-color: rgba(0, 0, 0, 0.3);
+            color: var(--light);
+        }
+        
+        .admin-btn {
+            background-color: var(--primary);
+            color: var(--dark);
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            width: 100%;
+            margin-top: 10px;
+        }
+        
+        .admin-btn:hover {
+            background-color: #00cc00;
+        }
+        
+        .admin-btn.danger {
+            background-color: var(--danger);
+            color: white;
+        }
+        
+        .admin-btn.danger:hover {
+            background-color: #cc0000;
+        }
+        
+        /* Main Content */
+        .main-content {
+            padding: 20px;
+            min-height: calc(100vh - 150px);
+        }
+        
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .game-card {
+            background-color: var(--secondary);
+            border-radius: 10px;
+            overflow: hidden;
+            transition: transform 0.3s;
+            cursor: pointer;
+        }
+        
+        .game-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .game-image {
+            height: 120px;
+            background-color: #333;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 35px;
+        }
+        
+        .game-info {
+            padding: 12px;
+        }
+        
+        .game-title {
+            font-weight: bold;
+            margin-bottom: 5px;
+            font-size: 16px;
+        }
+        
+        .game-description {
+            font-size: 12px;
+            color: #aaa;
+        }
+        
+        /* Auth Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-content {
+            background-color: var(--secondary);
+            width: 400px;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        .modal-header {
+            padding: 20px;
+            background-color: var(--dark);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .modal-body {
+            padding: 20px;
+        }
+        
+        .close-modal {
+            background: none;
+            border: none;
+            color: var(--light);
+            font-size: 20px;
+            cursor: pointer;
+        }
+        
+        .auth-tabs {
+            display: flex;
+            margin-bottom: 20px;
+        }
+        
+        .auth-tab {
+            flex: 1;
+            text-align: center;
+            padding: 10px;
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+        }
+        
+        .auth-tab.active {
+            border-bottom: 2px solid var(--primary);
+            color: var(--primary);
+        }
+        
+        /* Game Modal */
+        .game-modal {
+            display: none;
+        }
+        
+        .game-container {
+            width: 90%;
+            max-width: 700px;
+            background-color: var(--secondary);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        .game-header {
+            padding: 15px 20px;
+            background-color: var(--dark);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .game-area {
+            padding: 15px;
+            min-height: 350px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .bet-controls {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+            padding: 0 15px 15px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        .bet-input {
+            padding: 8px 10px;
+            border-radius: 5px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background-color: rgba(0, 0, 0, 0.3);
+            color: var(--light);
+            width: 120px;
+        }
+        
+        /* Card Styles */
+        .card {
+            width: 70px;
+            height: 100px;
+            background: white;
+            border-radius: 6px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 8px;
+            margin: 4px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+            position: relative;
+        }
+        
+        .card.red {
+            color: var(--card-red);
+        }
+        
+        .card.black {
+            color: var(--card-black);
+        }
+        
+        .card-back {
+            background: linear-gradient(45deg, var(--primary), var(--accent));
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+        
+        .card-top, .card-bottom {
+            font-size: 16px;
+            font-weight: bold;
+        }
+        
+        .card-bottom {
+            transform: rotate(180deg);
+        }
+        
+        .card-center {
+            font-size: 24px;
+            text-align: center;
+            flex-grow: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .hand {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin: 8px 0;
+            min-height: 110px;
+        }
+        
+        .game-info-panel {
+            background: rgba(0,0,0,0.3);
+            padding: 12px;
+            border-radius: 8px;
+            margin: 12px 0;
+            width: 100%;
+            max-width: 450px;
+            font-size: 14px;
+        }
+        
+        /* Mines Game */
+        .mines-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 8px;
+            margin: 15px 0;
+            max-width: 350px;
+        }
+        
+        .mine-cell {
+            width: 50px;
+            height: 50px;
+            background: var(--primary);
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 18px;
+            transition: all 0.3s;
+        }
+        
+        .mine-cell.revealed {
+            background: var(--secondary);
+        }
+        
+        .mine-cell.mine {
+            background: var(--danger);
+        }
+        
+        .mine-cell.gem {
+            background: var(--accent);
+        }
+        
+        /* Crash Game */
+        .crash-game {
+            width: 100%;
+            max-width: 450px;
+            height: 250px;
+            background: var(--dark);
+            border-radius: 8px;
+            position: relative;
+            overflow: hidden;
+            margin: 15px 0;
+        }
+        
+        .crash-multiplier {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 36px;
+            font-weight: bold;
+            color: var(--primary);
+            text-shadow: 0 0 10px rgba(0, 255, 0, 0.5);
+        }
+        
+        .crash-line {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 3px;
+            height: 100%;
+            background: var(--primary);
+        }
+        
+        .crash-history {
+            display: flex;
+            gap: 5px;
+            margin: 8px 0;
+            max-width: 450px;
+            flex-wrap: wrap;
+        }
+        
+        .crash-history-item {
+            width: 25px;
+            height: 25px;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 10px;
+        }
+        
+        .crash-history-item.crashed {
+            background: var(--danger);
+        }
+        
+        .crash-history-item.cashed {
+            background: var(--success);
+        }
+        
+        /* Keno Game */
+        .keno-grid {
+            display: grid;
+            grid-template-columns: repeat(8, 1fr);
+            gap: 4px;
+            margin: 15px 0;
+            max-width: 350px;
+        }
+        
+        .keno-cell {
+            width: 35px;
+            height: 35px;
+            background: var(--secondary);
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 12px;
+        }
+        
+        .keno-cell.selected {
+            background: var(--primary);
+            color: var(--dark);
+        }
+        
+        .keno-cell.matched {
+            background: var(--accent);
+            color: var(--dark);
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--secondary);
+            padding: 15px;
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            margin-top: 30px;
+            font-size: 12px;
+        }
+        
+        /* Utility Classes */
+        .hidden {
+            display: none;
+        }
+        
+        .text-success {
+            color: var(--success);
+        }
+        
+        .text-danger {
+            color: var(--danger);
+        }
+        
+        .mt-20 {
+            margin-top: 20px;
+        }
+        
+        .mb-20 {
+            margin-bottom: 20px;
+        }
+        
+        .text-center {
+            text-align: center;
+        }
+        
+        .flex {
+            display: flex;
+        }
+        
+        .justify-center {
+            justify-content: center;
+        }
+        
+        .game-controls {
+            display: flex;
+            gap: 8px;
+            margin-top: 12px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        .multiplier-display {
+            font-size: 20px;
+            font-weight: bold;
+            color: var(--primary);
+            margin: 8px 0;
+        }
+    </style>
+</head>
+<body>
+    <!-- Admin Panel Toggle -->
+    <div class="admin-toggle hidden" id="adminToggle">ADMIN</div>
+    
+    <!-- Admin Panel -->
+    <div class="admin-panel" id="adminPanel">
+        <div class="admin-header">
+            <h2>Admin Panel</h2>
+            <button class="btn btn-secondary" id="closeAdmin">Close</button>
+        </div>
+        <div class="admin-content">
+            <div class="admin-section">
+                <h3>User Management</h3>
+                <div class="form-group">
+                    <label>Search User by Username</label>
+                    <input type="text" class="form-control" id="searchUser">
+                </div>
+                <button class="admin-btn" id="searchUserBtn">Search User</button>
+                
+                <div id="userResult" class="mt-20"></div>
+            </div>
+            
+            <div class="admin-section">
+                <h3>Add Funds to User</h3>
+                <div class="form-group">
+                    <label>Username</label>
+                    <input type="text" class="form-control" id="addFundsUser">
+                </div>
+                <div class="form-group">
+                    <label>Amount</label>
+                    <input type="number" class="form-control" id="addFundsAmount" min="0" step="0.01">
+                </div>
+                <button class="admin-btn" id="addFundsBtn">Add Funds</button>
+            </div>
+            
+            <div class="admin-section">
+                <h3>Daily Points for All Users</h3>
+                <div class="form-group">
+                    <label>Amount to Give to Everyone</label>
+                    <input type="number" class="form-control" id="dailyPointsAmount" min="0" step="0.01" value="5.00">
+                </div>
+                <button class="admin-btn" id="giveDailyPointsBtn">Give Points to All Users</button>
+            </div>
+            
+            <div class="admin-section">
+                <h3>Change Admin Password</h3>
+                <div class="form-group">
+                    <label>New Password</label>
+                    <input type="password" class="form-control" id="newAdminPassword">
+                </div>
+                <button class="admin-btn" id="changePasswordBtn">Change Password</button>
+            </div>
+            
+            <div class="admin-section">
+                <h3>System Stats</h3>
+                <div id="systemStats">
+                    <p>Total Users: <span id="totalUsers">0</span></p>
+                    <p>Total Bets: <span id="totalBets">0</span></p>
+                    <p>Total Wagered: $<span id="totalWagered">0</span></p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Header -->
+    <header>
+        <div class="logo">EURO <span>SPIN</span></div>
+        <nav>
+            <ul>
+                <li><a href="#" class="active">Home</a></li>
+                <li><a href="#" id="casinoLink">Casino</a></li>
+                <li><a href="#" id="sportsLink">Sports</a></li>
+                <li><a href="#" id="liveLink">Live Casino</a></li>
+            </ul>
+        </nav>
+        <div class="user-actions">
+            <div class="balance" id="userBalance">$0.00</div>
+            <button class="btn btn-primary" id="loginBtn">Login</button>
+            <button class="btn btn-secondary hidden" id="logoutBtn">Logout</button>
+            <button class="btn btn-secondary" id="adminAccessBtn">Admin</button>
+        </div>
+    </header>
+    
+    <!-- Main Content -->
+    <div class="main-content">
+        <h1>Welcome to Euro Spin Casino</h1>
+        <p>Experience premium casino games with the best odds online</p>
+        
+        <div class="games-grid" id="gamesGrid">
+            <!-- Games will be populated by JavaScript -->
+        </div>
+    </div>
+    
+    <!-- Footer -->
+    <footer>
+        <p>Euro Spin Casino &copy; 2023. All rights reserved. Gambling can be addictive. Please play responsibly.</p>
+    </footer>
+    
+    <!-- Login/Register Modal -->
+    <div class="modal" id="authModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Welcome to Euro Spin</h2>
+                <button class="close-modal" id="closeAuthModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="auth-tabs">
+                    <div class="auth-tab active" data-tab="login">Login</div>
+                    <div class="auth-tab" data-tab="register">Register</div>
+                </div>
+                
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label>Username</label>
+                        <input type="text" class="form-control" id="loginUsername" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" class="form-control" id="loginPassword" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Login</button>
+                </form>
+                
+                <form id="registerForm" class="hidden">
+                    <div class="form-group">
+                        <label>Username</label>
+                        <input type="text" class="form-control" id="registerUsername" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" class="form-control" id="registerPassword" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Confirm Password</label>
+                        <input type="password" class="form-control" id="registerConfirmPassword" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Register</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Game Modal -->
+    <div class="modal game-modal" id="gameModal">
+        <div class="game-container">
+            <div class="game-header">
+                <h2 id="gameTitle">Game Title</h2>
+                <button class="close-modal" id="closeGameModal">&times;</button>
+            </div>
+            <div class="game-area" id="gameArea">
+                <!-- Game content will be loaded here -->
+            </div>
+            <div class="bet-controls">
+                <input type="number" class="bet-input" id="betAmount" placeholder="Bet Amount" min="0.10" step="0.10" value="1.00">
+                <button class="btn btn-primary" id="placeBet">Place Bet</button>
+                <button class="btn btn-secondary" id="playAgain" style="display: none;">Play Again</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Initialize localStorage if empty
+        if (!localStorage.getItem('euroSpinUsers')) {
+            localStorage.setItem('euroSpinUsers', JSON.stringify({}));
+        }
+        
+        if (!localStorage.getItem('euroSpinBets')) {
+            localStorage.setItem('euroSpinBets', JSON.stringify([]));
+        }
+        
+        if (!localStorage.getItem('euroSpinAdminPassword')) {
+            localStorage.setItem('euroSpinAdminPassword', 'imghosty44');
+        }
+        
+        if (!localStorage.getItem('euroSpinBannedUsers')) {
+            localStorage.setItem('euroSpinBannedUsers', JSON.stringify([]));
+        }
+        
+        // Game data - Only the requested games (removed Limbo)
+        const games = [
+            { id: 'blackjack', name: 'Blackjack', description: 'Beat the dealer to 21', icon: '🃏' },
+            { id: 'mines', name: 'Mines', description: 'Avoid the mines for big wins', icon: '💣' },
+            { id: 'crash', name: 'Crash', description: 'Cash out before it crashes', icon: '🚀' },
+            { id: 'keno', name: 'Keno', description: 'Pick numbers and win', icon: '🔢' }
+        ];
+        
+        // Card deck for blackjack
+        const suits = ['hearts', 'diamonds', 'clubs', 'spades'];
+        const values = ['2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K', 'A'];
+        
+        // DOM Elements
+        const adminToggle = document.getElementById('adminToggle');
+        const adminPanel = document.getElementById('adminPanel');
+        const closeAdmin = document.getElementById('closeAdmin');
+        const loginBtn = document.getElementById('loginBtn');
+        const logoutBtn = document.getElementById('logoutBtn');
+        const adminAccessBtn = document.getElementById('adminAccessBtn');
+        const authModal = document.getElementById('authModal');
+        const closeAuthModal = document.getElementById('closeAuthModal');
+        const gameModal = document.getElementById('gameModal');
+        const closeGameModal = document.getElementById('closeGameModal');
+        const gamesGrid = document.getElementById('gamesGrid');
+        const userBalance = document.getElementById('userBalance');
+        const authTabs = document.querySelectorAll('.auth-tab');
+        const loginForm = document.getElementById('loginForm');
+        const registerForm = document.getElementById('registerForm');
+        const searchUserBtn = document.getElementById('searchUserBtn');
+        const addFundsBtn = document.getElementById('addFundsBtn');
+        const changePasswordBtn = document.getElementById('changePasswordBtn');
+        const giveDailyPointsBtn = document.getElementById('giveDailyPointsBtn');
+        const placeBet = document.getElementById('placeBet');
+        const betAmount = document.getElementById('betAmount');
+        const playAgainBtn = document.getElementById('playAgain');
+        
+        // State
+        let currentUser = null;
+        let currentGame = null;
+        let gameState = {};
+        
+        // Initialize the page
+        function init() {
+            loadGames();
+            updateStats();
+            
+            // Check if user is already logged in
+            const loggedInUser = localStorage.getItem('euroSpinCurrentUser');
+            if (loggedInUser) {
+                currentUser = JSON.parse(loggedInUser);
+                updateUIForUser();
+            }
+        }
+        
+        // Load games into the grid
+        function loadGames() {
+            gamesGrid.innerHTML = '';
+            games.forEach(game => {
+                const gameCard = document.createElement('div');
+                gameCard.className = 'game-card';
+                gameCard.innerHTML = `
+                    <div class="game-image">${game.icon}</div>
+                    <div class="game-info">
+                        <div class="game-title">${game.name}</div>
+                        <div class="game-description">${game.description}</div>
+                    </div>
+                `;
+                gameCard.addEventListener('click', () => openGame(game));
+                gamesGrid.appendChild(gameCard);
+            });
+        }
+        
+        // Open game modal
+        function openGame(game) {
+            if (!currentUser) {
+                alert('Please login to play games');
+                authModal.style.display = 'flex';
+                return;
+            }
+            
+            currentGame = game;
+            document.getElementById('gameTitle').textContent = game.name;
+            const gameArea = document.getElementById('gameArea');
+            
+            // Reset game state
+            gameState = {
+                bet: 0,
+                gameOver: false,
+                result: null
+            };
+            
+            // Reset buttons
+            placeBet.style.display = 'block';
+            playAgainBtn.style.display = 'none';
+            
+            // Load specific game UI
+            switch(game.id) {
+                case 'blackjack':
+                    loadBlackjackGame(gameArea);
+                    break;
+                case 'crash':
+                    loadCrashGame(gameArea);
+                    break;
+                case 'mines':
+                    loadMinesGame(gameArea);
+                    break;
+                case 'keno':
+                    loadKenoGame(gameArea);
+                    break;
+            }
+            
+            gameModal.style.display = 'flex';
+        }
+        
+        // Load blackjack game
+        function loadBlackjackGame(container) {
+            container.innerHTML = `
+                <div class="game-info-panel">
+                    <h3>Blackjack</h3>
+                    <p>Dealer stands on 17. Blackjack pays 3:2.</p>
+                    <div id="blackjackStatus">Place your bet to start</div>
+                    <div class="multiplier-display">Multiplier: 0x</div>
+                </div>
+                <div>
+                    <h4>Dealer's Hand</h4>
+                    <div class="hand" id="dealerHand"></div>
+                    <div id="dealerScore"></div>
+                </div>
+                <div class="mt-20">
+                    <h4>Your Hand</h4>
+                    <div class="hand" id="playerHand"></div>
+                    <div id="playerScore"></div>
+                </div>
+                <div class="game-controls hidden" id="blackjackControls">
+                    <button class="btn btn-primary btn-small" id="hitBtn">Hit</button>
+                    <button class="btn btn-primary btn-small" id="standBtn">Stand</button>
+                    <button class="btn btn-primary btn-small" id="doubleBtn">Double</button>
+                    <button class="btn btn-primary btn-small" id="splitBtn">Split</button>
+                </div>
+            `;
+            
+            // Set up blackjack game state
+            gameState.deck = createDeck();
+            gameState.dealerHand = [];
+            gameState.playerHand = [];
+            gameState.playerHand2 = [];
+            gameState.split = false;
+            gameState.currentHand = 1;
+            gameState.gamePhase = 'betting'; // betting, player-turn, dealer-turn, game-over
+            
+            // Initially hide game controls until bet is placed
+            document.getElementById('blackjackControls').classList.add('hidden');
+        }
+        
+        // Load crash game
+        function loadCrashGame(container) {
+            container.innerHTML = `
+                <div class="crash-game" id="crashGame">
+                    <div class="crash-line"></div>
+                    <div class="crash-multiplier" id="crashMultiplier">1.00x</div>
+                </div>
+                <div class="crash-history" id="crashHistory"></div>
+                <div class="game-info-panel">
+                    <h3>Crash</h3>
+                    <p>Cash out before the multiplier crashes!</p>
+                    <div class="multiplier-display">Multiplier: 0x</div>
+                    <div class="game-controls">
+                        <button class="btn btn-primary" id="cashoutBtn" disabled>Cash Out</button>
+                    </div>
+                </div>
+            `;
+            
+            gameState.crashMultiplier = 1.00;
+            gameState.crashInterval = null;
+            gameState.cashedOut = false;
+            
+            // Initialize crash history
+            const crashHistory = document.getElementById('crashHistory');
+            crashHistory.innerHTML = '';
+            for (let i = 0; i < 10; i++) {
+                const item = document.createElement('div');
+                item.className = 'crash-history-item';
+                item.textContent = '1.00x';
+                crashHistory.appendChild(item);
+            }
+        }
+        
+        // Load mines game
+        function loadMinesGame(container) {
+            container.innerHTML = `
+                <div class="game-info-panel">
+                    <h3>Mines</h3>
+                    <p>Find gems and avoid mines! Each gem multiplies your bet.</p>
+                    <div>Mines: 
+                        <select id="minesCountSelect">
+                            <option value="3">3</option>
+                            <option value="5" selected>5</option>
+                            <option value="10">10</option>
+                            <option value="15">15</option>
+                        </select>
+                    </div>
+                    <div>Gems found: <span id="gemsFound">0</span></div>
+                    <div class="multiplier-display">Multiplier: 0x</div>
+                </div>
+                <div class="mines-grid" id="minesGrid"></div>
+                <div class="game-controls">
+                    <button class="btn btn-primary" id="cashoutMines">Cash Out</button>
+                </div>
+            `;
+            
+            // Initialize mines grid
+            initializeMinesGrid();
+        }
+        
+        // Load keno game
+        function loadKenoGame(container) {
+            container.innerHTML = `
+                <div class="keno-grid" id="kenoGrid"></div>
+                <div class="game-info-panel">
+                    <h3>Keno</h3>
+                    <p>Select up to 10 numbers. More matches = higher payout!</p>
+                    <div>Numbers selected: <span id="kenoSelected">0</span>/10</div>
+                    <div class="multiplier-display">Multiplier: 0x</div>
+                    <div class="game-controls">
+                        <button class="btn btn-primary" id="kenoPlay">Play</button>
+                    </div>
+                </div>
+            `;
+            
+            // Initialize keno grid
+            const kenoGrid = document.getElementById('kenoGrid');
+            kenoGrid.innerHTML = '';
+            for (let i = 1; i <= 40; i++) {
+                const cell = document.createElement('div');
+                cell.className = 'keno-cell';
+                cell.textContent = i;
+                cell.dataset.number = i;
+                cell.addEventListener('click', () => toggleKenoNumber(i));
+                kenoGrid.appendChild(cell);
+            }
+            
+            gameState.kenoNumbers = [];
+            gameState.kenoDrawn = [];
+        }
+        
+        // Initialize mines grid
+        function initializeMinesGrid() {
+            const grid = document.getElementById('minesGrid');
+            grid.innerHTML = '';
+            gameState.mines = [];
+            gameState.revealed = [];
+            gameState.gemsFound = 0;
+            gameState.minesCount = parseInt(document.getElementById('minesCountSelect').value);
+            
+            // Initialize mines
+            for (let i = 0; i < 25; i++) {
+                const cell = document.createElement('div');
+                cell.className = 'mine-cell';
+                cell.dataset.index = i;
+                cell.textContent = '?';
+                cell.addEventListener('click', () => revealMine(i));
+                grid.appendChild(cell);
+            }
+            
+            // Place mines randomly
+            for (let i = 0; i < gameState.minesCount; i++) {
+                let randomIndex;
+                do {
+                    randomIndex = Math.floor(Math.random() * 25);
+                } while (gameState.mines.includes(randomIndex));
+                gameState.mines.push(randomIndex);
+            }
+            
+            document.getElementById('gemsFound').textContent = gameState.gemsFound;
+        }
+        
+        // Create a deck of cards
+        function createDeck() {
+            const deck = [];
+            for (let suit of suits) {
+                for (let value of values) {
+                    deck.push({ suit, value });
+                }
+            }
+            return shuffleDeck(deck);
+        }
+        
+        // Shuffle deck
+        function shuffleDeck(deck) {
+            for (let i = deck.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [deck[i], deck[j]] = [deck[j], deck[i]];
+            }
+            return deck;
+        }
+        
+        // Deal a card from the deck
+        function dealCard(deck) {
+            return deck.pop();
+        }
+        
+        // Calculate hand value in blackjack
+        function calculateHandValue(hand) {
+            let value = 0;
+            let aces = 0;
+            
+            for (let card of hand) {
+                if (card.value === 'A') {
+                    aces++;
+                    value += 11;
+                } else if (['K', 'Q', 'J'].includes(card.value)) {
+                    value += 10;
+                } else {
+                    value += parseInt(card.value);
+                }
+            }
+            
+            // Adjust for aces
+            while (value > 21 && aces > 0) {
+                value -= 10;
+                aces--;
+            }
+            
+            return value;
+        }
+        
+        // Render a card
+        function renderCard(card, isHidden = false) {
+            if (isHidden) {
+                return '<div class="card card-back">?</div>';
+            }
+            
+            const suitSymbol = {
+                'hearts': '♥',
+                'diamonds': '♦',
+                'clubs': '♣',
+                'spades': '♠'
+            }[card.suit];
+            
+            const colorClass = (card.suit === 'hearts' || card.suit === 'diamonds') ? 'red' : 'black';
+            
+            return `
+                <div class="card ${colorClass}">
+                    <div class="card-top">${card.value}${suitSymbol}</div>
+                    <div class="card-center">${suitSymbol}</div>
+                    <div class="card-bottom">${card.value}${suitSymbol}</div>
+                </div>
+            `;
+        }
+        
+        // Reveal a mine in mines game
+        function revealMine(index) {
+            if (gameState.revealed.includes(index) || gameState.gameOver) return;
+            
+            gameState.revealed.push(index);
+            const cell = document.querySelector(`.mine-cell[data-index="${index}"]`);
+            
+            if (gameState.mines.includes(index)) {
+                // Mine hit - game over
+                cell.className = 'mine-cell mine';
+                cell.textContent = '💣';
+                gameState.gameOver = true;
+                endMinesGame(false);
+            } else {
+                // Gem found
+                cell.className = 'mine-cell gem';
+                cell.textContent = '💎';
+                gameState.gemsFound++;
+                document.getElementById('gemsFound').textContent = gameState.gemsFound;
+                
+                // Update multiplier display
+                const multiplier = 1 + (gameState.gemsFound * 0.5);
+                document.querySelector('.multiplier-display').textContent = `Multiplier: ${multiplier.toFixed(2)}x`;
+                
+                // Check if all non-mine cells are revealed
+                if (gameState.revealed.length === 25 - gameState.minesCount) {
+                    endMinesGame(true);
+                }
+            }
+        }
+        
+        // End mines game
+        function endMinesGame(win) {
+            gameState.gameOver = true;
+            
+            // Reveal all mines
+            gameState.mines.forEach(index => {
+                const cell = document.querySelector(`.mine-cell[data-index="${index}"]`);
+                if (!gameState.revealed.includes(index)) {
+                    cell.className = 'mine-cell mine';
+                    cell.textContent = '💣';
+                }
+            });
+            
+            if (win) {
+                const multiplier = 1 + (gameState.gemsFound * 0.5);
+                const winAmount = gameState.bet * multiplier;
+                recordGameResult(true, winAmount, `Found all ${gameState.gemsFound} gems! Multiplier: ${multiplier.toFixed(2)}x`);
+            } else {
+                recordGameResult(false, -gameState.bet, 'Hit a mine!');
+            }
+            
+            // Show play again button
+            placeBet.style.display = 'none';
+            playAgainBtn.style.display = 'block';
+        }
+        
+        // Toggle keno number selection
+        function toggleKenoNumber(number) {
+            if (gameState.kenoNumbers.includes(number)) {
+                gameState.kenoNumbers = gameState.kenoNumbers.filter(n => n !== number);
+            } else {
+                if (gameState.kenoNumbers.length < 10) {
+                    gameState.kenoNumbers.push(number);
+                } else {
+                    alert('You can only select up to 10 numbers');
+                    return;
+                }
+            }
+            
+            // Update UI
+            const cell = document.querySelector(`.keno-cell[data-number="${number}"]`);
+            cell.classList.toggle('selected');
+            document.getElementById('kenoSelected').textContent = gameState.kenoNumbers.length;
+        }
+        
+        // Record game result
+        function recordGameResult(win, profit, message) {
+            // Update user balance
+            const users = JSON.parse(localStorage.getItem('euroSpinUsers'));
+            users[currentUser.username].balance += profit;
+            currentUser.balance = users[currentUser.username].balance;
+            
+            localStorage.setItem('euroSpinUsers', JSON.stringify(users));
+            localStorage.setItem('euroSpinCurrentUser', JSON.stringify(currentUser));
+            
+            // Record the bet
+            const bets = JSON.parse(localStorage.getItem('euroSpinBets'));
+            bets.push({
+                user: currentUser.username,
+                game: currentGame.name,
+                amount: gameState.bet,
+                result: win ? gameState.bet + profit : 0,
+                profit: profit,
+                timestamp: new Date().toISOString(),
+                details: message
+            });
+            
+            localStorage.setItem('euroSpinBets', JSON.stringify(bets));
+            
+            // Update UI
+            updateUIForUser();
+            updateStats();
+            
+            // Show result
+            alert(`${win ? 'WIN!' : 'LOSS'}\n${message}\n${profit >= 0 ? '+' : ''}$${profit.toFixed(2)}`);
+        }
+        
+        // Update UI when user logs in
+        function updateUIForUser() {
+            loginBtn.classList.add('hidden');
+            logoutBtn.classList.remove('hidden');
+            userBalance.textContent = `$${currentUser.balance.toFixed(2)}`;
+        }
+        
+        // Update system stats in admin panel
+        function updateStats() {
+            const users = JSON.parse(localStorage.getItem('euroSpinUsers'));
+            const bets = JSON.parse(localStorage.getItem('euroSpinBets'));
+            
+            document.getElementById('totalUsers').textContent = Object.keys(users).length;
+            document.getElementById('totalBets').textContent = bets.length;
+            
+            const totalWagered = bets.reduce((total, bet) => total + bet.amount, 0);
+            document.getElementById('totalWagered').textContent = totalWagered.toFixed(2);
+        }
+        
+        // Event Listeners
+        adminToggle.addEventListener('click', () => {
+            adminPanel.classList.add('open');
+        });
+        
+        closeAdmin.addEventListener('click', () => {
+            adminPanel.classList.remove('open');
+        });
+        
+        adminAccessBtn.addEventListener('click', () => {
+            const password = prompt("Enter admin password:");
+            if (password === localStorage.getItem('euroSpinAdminPassword')) {
+                adminToggle.classList.remove('hidden');
+                adminPanel.style.display = 'block';
+                adminPanel.classList.add('open');
+            } else {
+                alert('Incorrect admin password');
+            }
+        });
+        
+        loginBtn.addEventListener('click', () => {
+            authModal.style.display = 'flex';
+        });
+        
+        logoutBtn.addEventListener('click', () => {
+            currentUser = null;
+            localStorage.removeItem('euroSpinCurrentUser');
+            loginBtn.classList.remove('hidden');
+            logoutBtn.classList.add('hidden');
+            userBalance.textContent = '$0.00';
+        });
+        
+        closeAuthModal.addEventListener('click', () => {
+            authModal.style.display = 'none';
+        });
+        
+        closeGameModal.addEventListener('click', () => {
+            gameModal.style.display = 'none';
+        });
+        
+        playAgainBtn.addEventListener('click', () => {
+            openGame(currentGame);
+        });
+        
+        // Auth tab switching
+        authTabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                const tabName = tab.getAttribute('data-tab');
+                
+                authTabs.forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+                
+                if (tabName === 'login') {
+                    loginForm.classList.remove('hidden');
+                    registerForm.classList.add('hidden');
+                } else {
+                    loginForm.classList.add('hidden');
+                    registerForm.classList.remove('hidden');
+                }
+            });
+        });
+        
+        // Login form submission
+        loginForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const username = document.getElementById('loginUsername').value;
+            const password = document.getElementById('loginPassword').value;
+            
+            const users = JSON.parse(localStorage.getItem('euroSpinUsers'));
+            const bannedUsers = JSON.parse(localStorage.getItem('euroSpinBannedUsers'));
+            
+            if (bannedUsers.includes(username)) {
+                alert('This account has been banned.');
+                return;
+            }
+            
+            if (users[username] && users[username].password === password) {
+                currentUser = users[username];
+                localStorage.setItem('euroSpinCurrentUser', JSON.stringify(currentUser));
+                updateUIForUser();
+                authModal.style.display = 'none';
+                loginForm.reset();
+            } else {
+                alert('Invalid username or password');
+            }
+        });
+        
+        // Register form submission
+        registerForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const username = document.getElementById('registerUsername').value;
+            const password = document.getElementById('registerPassword').value;
+            const confirmPassword = document.getElementById('registerConfirmPassword').value;
+            
+            if (password !== confirmPassword) {
+                alert('Passwords do not match');
+                return;
+            }
+            
+            const users = JSON.parse(localStorage.getItem('euroSpinUsers'));
+            
+            if (users[username]) {
+                alert('Username already exists');
+                return;
+            }
+            
+            users[username] = {
+                username,
+                password,
+                balance: 10.00, // Starting balance
+                joined: new Date().toISOString()
+            };
+            
+            localStorage.setItem('euroSpinUsers', JSON.stringify(users));
+            alert('Registration successful! You can now login.');
+            
+            // Switch to login tab
+            authTabs[0].click();
+            registerForm.reset();
+            updateStats();
+        });
+        
+        // Search user in admin panel
+        searchUserBtn.addEventListener('click', () => {
+            const username = document.getElementById('searchUser').value;
+            const users = JSON.parse(localStorage.getItem('euroSpinUsers'));
+            const bannedUsers = JSON.parse(localStorage.getItem('euroSpinBannedUsers'));
+            
+            if (users[username]) {
+                const user = users[username];
+                const isBanned = bannedUsers.includes(username);
+                
+                document.getElementById('userResult').innerHTML = `
+                    <div style="background: rgba(255,255,255,0.1); padding: 15px; border-radius: 5px;">
+                        <h4>User: ${user.username}</h4>
+                        <p>Balance: $${user.balance.toFixed(2)}</p>
+                        <p>Joined: ${new Date(user.joined).toLocaleDateString()}</p>
+                        <p>Status: ${isBanned ? '<span class="text-danger">BANNED</span>' : '<span class="text-success">Active</span>'}</p>
+                        <button class="admin-btn ${isBanned ? '' : 'danger'}" id="banUserBtn">
+                            ${isBanned ? 'Unban User' : 'Ban User'}
+                        </button>
+                    </div>
+                `;
+                
+                document.getElementById('banUserBtn').addEventListener('click', () => {
+                    let bannedUsers = JSON.parse(localStorage.getItem('euroSpinBannedUsers'));
+                    
+                    if (isBanned) {
+                        bannedUsers = bannedUsers.filter(u => u !== username);
+                    } else {
+                        bannedUsers.push(username);
+                    }
+                    
+                    localStorage.setItem('euroSpinBannedUsers', JSON.stringify(bannedUsers));
+                    searchUserBtn.click(); // Refresh the user info
+                });
+            } else {
+                document.getElementById('userResult').innerHTML = `
+                    <div class="text-danger">User not found</div>
+                `;
+            }
+        });
+        
+        // Add funds to user in admin panel
+        addFundsBtn.addEventListener('click', () => {
+            const username = document.getElementById('addFundsUser').value;
+            const amount = parseFloat(document.getElementById('addFundsAmount').value);
+            
+            if (!username || isNaN(amount) || amount <= 0) {
+                alert('Please enter valid username and amount');
+                return;
+            }
+            
+            const users = JSON.parse(localStorage.getItem('euroSpinUsers'));
+            
+            if (!users[username]) {
+                alert('User not found');
+                return;
+            }
+            
+            users[username].balance += amount;
+            localStorage.setItem('euroSpinUsers', JSON.stringify(users));
+            
+            // Update current user if they're the one receiving funds
+            if (currentUser && currentUser.username === username) {
+                currentUser.balance = users[username].balance;
+                localStorage.setItem('euroSpinCurrentUser', JSON.stringify(currentUser));
+                updateUIForUser();
+            }
+            
+            alert(`Added $${amount.toFixed(2)} to ${username}`);
+            document.getElementById('addFundsUser').value = '';
+            document.getElementById('addFundsAmount').value = '';
+        });
+        
+        // Give daily points to all users
+        giveDailyPointsBtn.addEventListener('click', () => {
+            const amount = parseFloat(document.getElementById('dailyPointsAmount').value);
+            
+            if (isNaN(amount) || amount <= 0) {
+                alert('Please enter a valid amount');
+                return;
+            }
+            
+            const users = JSON.parse(localStorage.getItem('euroSpinUsers'));
+            let userCount = 0;
+            
+            // Add funds to all users
+            for (let username in users) {
+                users[username].balance += amount;
+                userCount++;
+            }
+            
+            localStorage.setItem('euroSpinUsers', JSON.stringify(users));
+            
+            // Update current user if logged in
+            if (currentUser) {
+                currentUser.balance += amount;
+                localStorage.setItem('euroSpinCurrentUser', JSON.stringify(currentUser));
+                updateUIForUser();
+            }
+            
+            alert(`Added $${amount.toFixed(2)} to all ${userCount} users`);
+            updateStats();
+        });
+        
+        // Change admin password
+        changePasswordBtn.addEventListener('click', () => {
+            const newPassword = document.getElementById('newAdminPassword').value;
+            
+            if (newPassword.length < 4) {
+                alert('Password must be at least 4 characters');
+                return;
+            }
+            
+            localStorage.setItem('euroSpinAdminPassword', newPassword);
+            alert('Admin password changed successfully');
+            document.getElementById('newAdminPassword').value = '';
+        });
+        
+        // Place bet
+        placeBet.addEventListener('click', () => {
+            if (!currentUser) return;
+            
+            const amount = parseFloat(betAmount.value);
+            
+            if (isNaN(amount) || amount <= 0) {
+                alert('Please enter a valid bet amount');
+                return;
+            }
+            
+            if (amount > currentUser.balance) {
+                alert('Insufficient funds');
+                return;
+            }
+            
+            // Set the bet amount
+            gameState.bet = amount;
+            
+            // Handle different game types
+            switch(currentGame.id) {
+                case 'blackjack':
+                    startBlackjack();
+                    break;
+                case 'crash':
+                    startCrashGame();
+                    break;
+                case 'mines':
+                    // Mines game starts immediately after placing bet
+                    playMines();
+                    break;
+                case 'keno':
+                    if (gameState.kenoNumbers.length === 0) {
+                        alert('Please select at least one number');
+                        return;
+                    }
+                    playKeno();
+                    break;
+            }
+        });
+        
+        // Start blackjack game
+        function startBlackjack() {
+            // Reset game state
+            gameState.deck = createDeck();
+            gameState.dealerHand = [dealCard(gameState.deck), dealCard(gameState.deck)];
+            gameState.playerHand = [dealCard(gameState.deck), dealCard(gameState.deck)];
+            gameState.playerHand2 = [];
+            gameState.split = false;
+            gameState.currentHand = 1;
+            gameState.gamePhase = 'player-turn';
+            
+            // Update UI
+            document.getElementById('blackjackControls').classList.remove('hidden');
+            document.getElementById('blackjackStatus').textContent = 'Your turn';
+            
+            // Render hands
+            renderBlackjackHands();
+            
+            // Add event listeners for blackjack controls
+            document.getElementById('hitBtn').addEventListener('click', () => blackjackHit());
+            document.getElementById('standBtn').addEventListener('click', () => blackjackStand());
+            document.getElementById('doubleBtn').addEventListener('click', () => blackjackDouble());
+            document.getElementById('splitBtn').addEventListener('click', () => blackjackSplit());
+            
+            // Check for blackjack
+            if (calculateHandValue(gameState.playerHand) === 21) {
+                // Player has blackjack
+                if (calculateHandValue(gameState.dealerHand) === 21) {
+                    // Push
+                    endBlackjackHand('push', 'Both have blackjack! Push.');
+                } else {
+                    // Player wins with blackjack
+                    endBlackjackHand('blackjack', 'Blackjack! You win 3:2!');
+                }
+            }
+        }
+        
+        // Render blackjack hands
+        function renderBlackjackHands() {
+            const dealerHandEl = document.getElementById('dealerHand');
+            const playerHandEl = document.getElementById('playerHand');
+            const dealerScoreEl = document.getElementById('dealerScore');
+            const playerScoreEl = document.getElementById('playerScore');
+            
+            // Dealer's hand (first card hidden during player's turn)
+            dealerHandEl.innerHTML = '';
+            gameState.dealerHand.forEach((card, index) => {
+                dealerHandEl.innerHTML += renderCard(card, index === 0 && gameState.gamePhase === 'player-turn');
+            });
+            
+            // Player's hand
+            playerHandEl.innerHTML = '';
+            gameState.playerHand.forEach(card => {
+                playerHandEl.innerHTML += renderCard(card);
+            });
+            
+            // Scores
+            if (gameState.gamePhase === 'player-turn') {
+                dealerScoreEl.textContent = `Score: ?`;
+            } else {
+                dealerScoreEl.textContent = `Score: ${calculateHandValue(gameState.dealerHand)}`;
+            }
+            
+            playerScoreEl.textContent = `Score: ${calculateHandValue(gameState.playerHand)}`;
+        }
+        
+        // Blackjack hit action
+        function blackjackHit() {
+            if (gameState.gamePhase !== 'player-turn') return;
+            
+            // Deal a card to the player
+            gameState.playerHand.push(dealCard(gameState.deck));
+            renderBlackjackHands();
+            
+            // Check if player busts
+            if (calculateHandValue(gameState.playerHand) > 21) {
+                endBlackjackHand('lose', 'Bust! You went over 21.');
+            }
+        }
+        
+        // Blackjack stand action
+        function blackjackStand() {
+            if (gameState.gamePhase !== 'player-turn') return;
+            
+            gameState.gamePhase = 'dealer-turn';
+            document.getElementById('blackjackStatus').textContent = "Dealer's turn";
+            
+            // Reveal dealer's hidden card
+            renderBlackjackHands();
+            
+            // Dealer draws until 17 or higher
+            setTimeout(() => {
+                const dealerDraw = () => {
+                    if (calculateHandValue(gameState.dealerHand) < 17) {
+                        gameState.dealerHand.push(dealCard(gameState.deck));
+                        renderBlackjackHands();
+                        setTimeout(dealerDraw, 1000);
+                    } else {
+                        // Determine winner
+                        const playerScore = calculateHandValue(gameState.playerHand);
+                        const dealerScore = calculateHandValue(gameState.dealerHand);
+                        
+                        if (dealerScore > 21) {
+                            endBlackjackHand('win', 'Dealer busts! You win.');
+                        } else if (playerScore > dealerScore) {
+                            endBlackjackHand('win', 'You beat the dealer!');
+                        } else if (playerScore < dealerScore) {
+                            endBlackjackHand('lose', 'Dealer wins.');
+                        } else {
+                            endBlackjackHand('push', 'Push! It\'s a tie.');
+                        }
+                    }
+                };
+                
+                dealerDraw();
+            }, 1000);
+        }
+        
+        // Blackjack double action
+        function blackjackDouble() {
+            if (gameState.gamePhase !== 'player-turn') return;
+            
+            // Double the bet
+            gameState.bet *= 2;
+            
+            // Deal one more card
+            gameState.playerHand.push(dealCard(gameState.deck));
+            renderBlackjackHands();
+            
+            // Then stand automatically
+            blackjackStand();
+        }
+        
+        // Blackjack split action
+        function blackjackSplit() {
+            if (gameState.gamePhase !== 'player-turn') return;
+            
+            // Check if player can split (first two cards have same value)
+            if (gameState.playerHand.length === 2 && 
+                gameState.playerHand[0].value === gameState.playerHand[1].value) {
+                
+                gameState.split = true;
+                gameState.playerHand2 = [gameState.playerHand.pop()];
+                gameState.playerHand.push(dealCard(gameState.deck));
+                gameState.playerHand2.push(dealCard(gameState.deck));
+                
+                document.getElementById('blackjackStatus').textContent = 'Playing first hand';
+                renderBlackjackHands();
+            } else {
+                alert('You can only split when your first two cards have the same value');
+            }
+        }
+        
+        // End blackjack hand
+        function endBlackjackHand(result, message) {
+            gameState.gamePhase = 'game-over';
+            
+            // Reveal dealer's card
+            renderBlackjackHands();
+            
+            let profit = 0;
+            let multiplier = 0;
+            switch(result) {
+                case 'win':
+                    profit = gameState.bet;
+                    multiplier = 2;
+                    break;
+                case 'blackjack':
+                    profit = gameState.bet * 1.5;
+                    multiplier = 2.5;
+                    break;
+                case 'push':
+                    profit = 0;
+                    multiplier = 1;
+                    break;
+                case 'lose':
+                    profit = -gameState.bet;
+                    multiplier = 0;
+                    break;
+            }
+            
+            // Update multiplier display
+            document.querySelector('.multiplier-display').textContent = `Multiplier: ${multiplier}x`;
+            
+            recordGameResult(profit > 0, profit, message);
+            document.getElementById('blackjackControls').classList.add('hidden');
+            document.getElementById('blackjackStatus').textContent = 'Game over. Place a new bet to play again.';
+            
+            // Show play again button
+            placeBet.style.display = 'none';
+            playAgainBtn.style.display = 'block';
+        }
+        
+        // Play mines game
+        function playMines() {
+            // Mines game starts immediately after placing bet
+            // The game is already set up in loadMinesGame
+            document.getElementById('cashoutMines').addEventListener('click', () => {
+                if (gameState.gameOver) return;
+                
+                const multiplier = 1 + (gameState.gemsFound * 0.5);
+                const winAmount = gameState.bet * multiplier;
+                endMinesGame(true);
+            });
+            
+            // Add event listener for mines count change - FIXED: No refresh, just update
+            document.getElementById('minesCountSelect').addEventListener('change', () => {
+                // Update mine count without refreshing the game
+                const newMinesCount = parseInt(document.getElementById('minesCountSelect').value);
+                
+                // Only update if the count actually changed
+                if (newMinesCount !== gameState.minesCount) {
+                    gameState.minesCount = newMinesCount;
+                    
+                    // Reset the game state but keep the bet
+                    const currentBet = gameState.bet;
+                    initializeMinesGrid();
+                    gameState.bet = currentBet;
+                    gameState.gameOver = false;
+                }
+            });
+        }
+        
+        // Start crash game
+        function startCrashGame() {
+            gameState.crashMultiplier = 1.00;
+            gameState.cashedOut = false;
+            
+            const crashMultiplierEl = document.getElementById('crashMultiplier');
+            const cashoutBtn = document.getElementById('cashoutBtn');
+            
+            crashMultiplierEl.textContent = '1.00x';
+            crashMultiplierEl.style.color = 'var(--primary)';
+            cashoutBtn.disabled = false;
+            
+            // Start the crash multiplier
+            gameState.crashInterval = setInterval(() => {
+                if (gameState.cashedOut) return;
+                
+                // Increase multiplier with random factor
+                const increase = 0.01 + (Math.random() * 0.05);
+                gameState.crashMultiplier += increase;
+                crashMultiplierEl.textContent = gameState.crashMultiplier.toFixed(2) + 'x';
+                
+                // Update multiplier display
+                document.querySelector('.multiplier-display').textContent = `Multiplier: ${gameState.crashMultiplier.toFixed(2)}x`;
+                
+                // Random crash (higher probability as multiplier increases)
+                const crashProbability = 0.001 + (gameState.crashMultiplier * 0.001);
+                if (Math.random() < crashProbability) {
+                    endCrashGame(false);
+                }
+            }, 100);
+            
+            // Cash out button
+            cashoutBtn.addEventListener('click', () => {
+                if (!gameState.cashedOut) {
+                    gameState.cashedOut = true;
+                    endCrashGame(true);
+                }
+            });
+        }
+        
+        // End crash game
+        function endCrashGame(cashedOut) {
+            clearInterval(gameState.crashInterval);
+            
+            const crashMultiplierEl = document.getElementById('crashMultiplier');
+            const cashoutBtn = document.getElementById('cashoutBtn');
+            
+            cashoutBtn.disabled = true;
+            
+            if (cashedOut) {
+                const winAmount = gameState.bet * gameState.crashMultiplier;
+                const profit = winAmount - gameState.bet;
+                recordGameResult(true, profit, `Cashed out at ${gameState.crashMultiplier.toFixed(2)}x!`);
+            } else {
+                crashMultiplierEl.textContent = 'CRASH!';
+                crashMultiplierEl.style.color = 'var(--danger)';
+                recordGameResult(false, -gameState.bet, `Crashed at ${gameState.crashMultiplier.toFixed(2)}x!`);
+            }
+            
+            // Update crash history
+            const crashHistory = document.getElementById('crashHistory');
+            const historyItem = document.createElement('div');
+            historyItem.className = `crash-history-item ${cashedOut ? 'cashed' : 'crashed'}`;
+            historyItem.textContent = cashedOut ? gameState.crashMultiplier.toFixed(2) + 'x' : 'CRASH';
+            crashHistory.appendChild(historyItem);
+            
+            // Remove oldest item if more than 10
+            if (crashHistory.children.length > 10) {
+                crashHistory.removeChild(crashHistory.firstChild);
+            }
+            
+            // Show play again button
+            placeBet.style.display = 'none';
+            playAgainBtn.style.display = 'block';
+        }
+        
+        // Play keno game
+        function playKeno() {
+            // Draw 20 random numbers
+            gameState.kenoDrawn = [];
+            const allNumbers = Array.from({length: 40}, (_, i) => i + 1);
+            
+            for (let i = 0; i < 20; i++) {
+                const randomIndex = Math.floor(Math.random() * allNumbers.length);
+                gameState.kenoDrawn.push(allNumbers[randomIndex]);
+                allNumbers.splice(randomIndex, 1);
+            }
+            
+            // Highlight matched numbers
+            gameState.kenoDrawn.forEach(number => {
+                const cell = document.querySelector(`.keno-cell[data-number="${number}"]`);
+                if (cell) {
+                    cell.classList.add('matched');
+                }
+            });
+            
+            // Calculate matches and payout
+            const matches = gameState.kenoNumbers.filter(num => gameState.kenoDrawn.includes(num)).length;
+            let multiplier = 0;
+            
+            // Payout based on matches
+            switch(matches) {
+                case 0: multiplier = 0; break;
+                case 1: multiplier = 1; break;
+                case 2: multiplier = 2; break;
+                case 3: multiplier = 5; break;
+                case 4: multiplier = 10; break;
+                case 5: multiplier = 20; break;
+                case 6: multiplier = 50; break;
+                case 7: multiplier = 100; break;
+                case 8: multiplier = 200; break;
+                case 9: multiplier = 500; break;
+                case 10: multiplier = 1000; break;
+            }
+            
+            const winAmount = gameState.bet * multiplier;
+            const profit = winAmount - gameState.bet;
+            
+            // Update multiplier display
+            document.querySelector('.multiplier-display').textContent = `Multiplier: ${multiplier}x`;
+            
+            if (matches > 0) {
+                recordGameResult(true, profit, `Matched ${matches} numbers! Multiplier: ${multiplier}x`);
+            } else {
+                recordGameResult(false, -gameState.bet, 'No matches!');
+            }
+            
+            // Show play again button
+            placeBet.style.display = 'none';
+            playAgainBtn.style.display = 'block';
+        }
+        
+        // Initialize the application
+        init();
+    </script>
+</body>
+</html>
